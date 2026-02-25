@@ -40,7 +40,9 @@ screen.onkey(snake.right, "Right")
 game_is_on = True
 while game_is_on:
     screen.update()
-    time.sleep(0.1)  # Control game speed
+    # Dynamic speed: increases as score increases (capped at 0.05s minimum delay = 20 FPS max)
+    game_speed = max(0.05, 0.1 - (scoreboard.score * 0.005))
+    time.sleep(game_speed)
     snake.move()
 
     # Detect collision with food. If eaten, move food, grow snake, and increase score.
