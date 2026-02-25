@@ -1,7 +1,10 @@
 from turtle import Turtle
+import json
+
 
 ALIGNMENT = "center"
 FONT = ("Courier", 16, "bold")
+HIGH_SCORE_FILE = "high_score.json"
 
 class Scoreboard(Turtle):
     """
@@ -19,11 +22,12 @@ class Scoreboard(Turtle):
         """
         Initializes the Scoreboard object.
 
-        Sets the initial score to 0, configures the turtle's appearance, and positions it at the top center of the screen.
-        Calls the print_score method to display the initial score.
+        Sets the initial score to 0, loads the high score from file, configures the turtle's appearance,
+        and positions it at the top center of the screen. Calls the print_score method to display the initial score.
         """
         super().__init__()
         self.score = 0
+        self.high_score = self.load_high_score()
         self.color("white")
         self.hideturtle()
         self.penup()
@@ -37,16 +41,51 @@ class Scoreboard(Turtle):
         """
         self.write(f"Score: {self.score}", False, align=ALIGNMENT, font=FONT)
 
+    def load_high_score(self):
+        """
+        Loads the high score from the high_score.json file.
+
+        Returns the stored high score value. If the file doesn't exist, creates it with
+        a default value of 0 and returns 0.
+        """
+        try:
+            with open(HIGH_SCORE_FILE, "r") as f:
+                data = json.load(f)
+                return data.get("high_score", 0)
+        except FileNotFoundError:
+            # Create the file if it doesn't exist
+            with open(HIGH_SCORE_FILE, "w") as f:
+                json.dump({"high_score": 0}, f)
+            return 0
+
+    def save_high_score(self):
+        """
+        Saves the current high score to the high_score.json file.
+        """
+        with open(HIGH_SCORE_FILE, "w") as f:
+            json.dump({"high_score": self.high_score}, f)
+
     def game_over(self):
         """
-        Displays the game over message on the screen.
+        Displays the game over message and high score on the screen.
 
-        Clears the current score display, moves to the center of the screen,
-        and displays "Game over" text in bold, centered format.
+        Clears the current score display, checks if the current score beats the high score,
+        updates and saves it if necessary, then displays "Game Over" and "High Score: X"
+        in bold, centered format.
         """
         self.clear()
-        self.goto(0,0)
-        self.write("Game over", False, align=ALIGNMENT, font=FONT)
+        # Check if current score beats the high score
+        if self.score > self.high_score:
+            self.high_score = self.score
+            self.save_high_score()
+
+        # Display game over message
+        self.goto(0, 20)
+        self.write("Game Over", False, align=ALIGNMENT, font=FONT)
+
+        # Display high score
+        self.goto(0, -20)
+        self.write(f"High Score: {self.high_score}", False, align=ALIGNMENT, font=FONT)
 
 
     def increase_score(self):
