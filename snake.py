@@ -1,5 +1,6 @@
 from turtle import Turtle
 from typing import List
+import time
 
 STARTING_POSITIONS = [(0,0), (-20, 0), (-40, 0)]
 MOVE_DISTANCE = 20
@@ -113,3 +114,26 @@ class Snake:
         """
         if not self.head.heading() == LEFT:
             self.head.setheading(RIGHT)
+
+    def hide(self):
+        """
+        Hides all snake segments from the screen and clears the segments list.
+
+        This is used during collision events to temporarily remove the snake
+        from view before resetting it to the starting position.
+        """
+        for segment in self.segments:
+            segment.hideturtle()
+        self.segments.clear()
+
+    def reset(self):
+        """
+        Resets the snake to its starting position and direction.
+
+        Recreates the snake with its initial three segments at the starting positions.
+        The snake's heading is reset to rightward (0 degrees). This method should be called
+        after hide() to clear old segments before creating new ones.
+        """
+        self.create_snake()
+        self.head = self.segments[0]
+        self.head.setheading(RIGHT)

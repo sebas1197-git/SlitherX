@@ -31,7 +31,6 @@ class Scoreboard(Turtle):
         self.color("white")
         self.hideturtle()
         self.penup()
-        self.goto(0, 275)
         self.print_score()
 
     def print_score(self):
@@ -39,7 +38,9 @@ class Scoreboard(Turtle):
         Displays the current score on the screen using a clear, bold font.
         The score is displayed at the top center of the screen with the font 'Courier', size 24, and bold style.
         """
-        self.write(f"Score: {self.score}", False, align=ALIGNMENT, font=FONT)
+        self.clear()
+        self.goto(0, 275)
+        self.write(f"Score: {self.score} High Score: {self.high_score}", False, align=ALIGNMENT, font=FONT)
 
     def load_high_score(self):
         """
@@ -79,6 +80,8 @@ class Scoreboard(Turtle):
             self.high_score = self.score
             self.save_high_score()
 
+        self.score = 0
+
         # Display game over message
         self.goto(0, 20)
         self.write("Game Over", False, align=ALIGNMENT, font=FONT)
@@ -93,7 +96,6 @@ class Scoreboard(Turtle):
         Increases the score by 1 and updates the display on the screen.
         """
         self.score += 1
-        self.clear()
         self.print_score()
 
 
